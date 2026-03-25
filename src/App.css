@@ -1452,3 +1452,148 @@
 .category-header-left {
   gap: 10px;
 }
+
+/* Receipt Scanner */
+.receipt-capture-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 16px;
+  gap: 16px;
+}
+.receipt-capture-icon {
+  color: #999;
+}
+.receipt-capture-text {
+  color: #666;
+  font-size: 14px;
+  text-align: center;
+}
+.receipt-btn-row {
+  display: flex;
+  gap: 12px;
+}
+.receipt-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+}
+.receipt-btn.camera {
+  background: var(--primary, #333);
+  color: #fff;
+}
+.receipt-btn.upload {
+  background: #f0f0f0;
+  color: #333;
+  cursor: pointer;
+}
+.receipt-preview {
+  padding: 16px;
+}
+.receipt-image {
+  width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #f5f5f5;
+  margin-bottom: 12px;
+}
+.receipt-scanning {
+  text-align: center;
+  padding: 12px 0;
+}
+.receipt-progress-bar {
+  height: 6px;
+  background: #eee;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.receipt-progress-fill {
+  height: 100%;
+  background: var(--primary, #333);
+  border-radius: 3px;
+  transition: width 0.3s;
+}
+.receipt-scanning-text {
+  font-size: 13px;
+  color: #888;
+}
+.receipt-error {
+  color: #E07B7B;
+  text-align: center;
+  font-size: 13px;
+  padding: 8px 0;
+}
+.receipt-results {
+  padding-top: 8px;
+}
+.receipt-result-title {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 12px;
+  color: #333;
+}
+.receipt-result-row {
+  margin-bottom: 10px;
+}
+.receipt-result-label {
+  display: block;
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+.receipt-raw-text {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #888;
+}
+.receipt-raw-text summary {
+  cursor: pointer;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.receipt-raw-text pre {
+  background: #f5f5f5;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  max-height: 120px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.receipt-action-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.receipt-btn-secondary {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.receipt-btn-primary {
+  flex: 2;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: var(--primary, #333);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}

@@ -10,6 +10,7 @@ import SettingsPage from './components/SettingsPage';
 import ProfilePage from './components/ProfilePage';
 import BottomNav from './components/BottomNav';
 import ExportModal from './components/ExportModal';
+import ReceiptScanner from './components/ReceiptScanner';
 import { exportToExcel } from './utils/excel';
 import './App.css';
 
@@ -30,6 +31,8 @@ function App() {
   const [savedDescriptions, setSavedDescriptions] = useState([]);
   const [recurringItems, setRecurringItems] = useState([]);
   const [showExportModal, setShowExportModal] = useState(false);
+  const [showReceiptScanner, setShowReceiptScanner] = useState(false);
+  const [receiptPrefill, setReceiptPrefill] = useState(null);
 
   // Get all net worth accounts for "Pay from / Receive to"
   const netWorthAccounts = useMemo(() => {
@@ -343,6 +346,7 @@ function App() {
           onAdd={() => setShowCashflowModal(true)}
           onAddCard={() => setShowAddCardModal(true)}
           onExport={() => setShowExportModal(true)}
+          onScan={() => setShowReceiptScanner(true)}
         />
       )}
 
@@ -360,7 +364,18 @@ function App() {
           savedDescriptions={savedDescriptions}
           netWorthAccounts={netWorthAccounts}
           onAdd={handleAddCashflow}
-          onClose={() => setShowCashflowModal(false)}
+          onClose={() => { setShowCashflowModal(false); setReceiptPrefill(null); }}
+          prefill={receiptPrefill}
+        />
+      )}
+      {showReceiptScanner && (
+        <ReceiptScanner
+          onResult={(data) => {
+            setShowReceiptScanner(false);
+            setReceiptPrefill(data);
+            setShowCashflowModal(true);
+          }}
+          onClose={() => setShowReceiptScanner(false)}
         />
       )}
       {showAddCardModal && (

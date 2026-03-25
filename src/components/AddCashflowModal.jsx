@@ -1,14 +1,14 @@
 import { useState, useMemo } from 'react';
 import { CURRENCIES } from '../data';
 
-export default function AddCashflowModal({ creditCards, expenseCategories, businessExpenseCategories = [], incomeCategories, savedDescriptions, netWorthAccounts = [], onAdd, onClose }) {
+export default function AddCashflowModal({ creditCards, expenseCategories, businessExpenseCategories = [], incomeCategories, savedDescriptions, netWorthAccounts = [], onAdd, onClose, prefill }) {
   const [type, setType] = useState('expense');
-  const [name, setName] = useState('');
+  const [name, setName] = useState(prefill?.name || '');
   const [showSuggestions, setShowSuggestions] = useState(false);
-  const [amount, setAmount] = useState('');
+  const [amount, setAmount] = useState(prefill?.amount || '');
   const [currency, setCurrency] = useState('MYR');
   const [exchangeRate, setExchangeRate] = useState('');
-  const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
+  const [date, setDate] = useState(prefill?.date || new Date().toISOString().split('T')[0]);
   const [note, setNote] = useState('');
   const [creditCardId, setCreditCardId] = useState(creditCards[0]?.id || '');
   const [expenseType, setExpenseType] = useState('Personal');
