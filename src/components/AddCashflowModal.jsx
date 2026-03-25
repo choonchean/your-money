@@ -17,6 +17,12 @@ export default function AddCashflowModal({ creditCards, expenseCategories, busin
   const [showNewCategory, setShowNewCategory] = useState(false);
   const [linkedAccountId, setLinkedAccountId] = useState('');
   const [isRecurring, setIsRecurring] = useState(false);
+  const [subscriptionDate, setSubscriptionDate] = useState('');
+
+  const isSubscriptionCategory = (cat) => {
+    const lower = (cat || '').toLowerCase();
+    return lower.includes('subscription');
+  };
 
   const selectedCard = useMemo(() => creditCards.find(cc => cc.id === creditCardId), [creditCards, creditCardId]);
 
@@ -84,6 +90,7 @@ export default function AddCashflowModal({ creditCards, expenseCategories, busin
       expenseType: (type === 'expense' || type === 'creditcard') ? expenseType : undefined,
       linkedAccountId: linkedAccountId || undefined,
       isRecurring,
+      subscriptionDate: isSubscriptionCategory(finalCategory) && subscriptionDate ? subscriptionDate : undefined,
     };
 
     if (type === 'creditcard') {
@@ -192,6 +199,14 @@ export default function AddCashflowModal({ creditCards, expenseCategories, busin
               </div>
             )}
           </div>
+
+          {/* Subscription Date */}
+          {isSubscriptionCategory(showNewCategory ? newCategory : category) && (
+            <div className="form-group">
+              <label className="form-label">Subscription Date <span className="form-label-hint">(renewal/start date)</span></label>
+              <input className="form-input" type="date" value={subscriptionDate} onChange={(e) => setSubscriptionDate(e.target.value)} />
+            </div>
+          )}
 
           {/* Currency + Amount */}
           <div className="form-row">

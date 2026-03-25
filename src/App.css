@@ -578,22 +578,55 @@
   font-weight: 600;
 }
 
-.calendar-view-toggle {
+.custom-date-btn {
   display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: rgba(0,0,0,0.04);
+  border-radius: 8px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.custom-date-btn.active {
+  background: var(--text-primary);
+  color: white;
+}
+
+.custom-date-range {
+  display: flex;
+  gap: 12px;
+  padding: 8px 20px 12px;
+}
+
+.date-range-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   gap: 4px;
 }
 
-.calendar-view-toggle button {
-  padding: 4px 10px;
-  font-size: 12px;
+.date-range-field label {
+  font-size: 11px;
+  font-weight: 600;
   color: var(--text-secondary);
-  border-radius: 6px;
-  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-.calendar-view-toggle button.active {
-  background: var(--text-primary);
-  color: white;
+.date-range-field input[type="date"] {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 13px;
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  box-sizing: border-box;
 }
 
 /* Cashflow list items */
@@ -605,6 +638,34 @@
   letter-spacing: 0.5px;
   margin: 16px 0 8px;
 }
+
+/* Date Group (Day/Week view) */
+.date-group {
+  margin-bottom: 16px;
+}
+
+.date-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 4px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  margin-bottom: 8px;
+}
+
+.date-group-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.date-group-total {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.date-group-total.income { color: #34C759; }
+.date-group-total.expense { color: var(--red); }
 
 .cashflow-item {
   display: flex;
@@ -839,19 +900,23 @@
 /* Filter Bar */
 .filter-bar {
   display: flex;
+  align-items: center;
   gap: 8px;
   padding: 0 20px;
   margin-bottom: 12px;
+  flex-wrap: nowrap;
 }
 
 .filter-bar button {
-  padding: 6px 16px;
+  padding: 6px 14px;
   font-size: 13px;
   font-weight: 500;
   border-radius: 20px;
   color: var(--text-secondary);
   background: rgba(0,0,0,0.04);
   transition: all 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .filter-bar button.active {
@@ -1197,13 +1262,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   border-radius: 20px;
-  background: rgba(0,0,0,0.04);
-  color: var(--text-secondary);
+  background: rgba(0,0,0,0.08);
+  color: var(--text-primary);
   margin-left: auto;
   transition: all 0.2s;
+  flex-shrink: 0;
 }
 
 .filter-icon-btn.active {
